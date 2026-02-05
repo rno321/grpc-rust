@@ -16,6 +16,7 @@ impl AuthService for AuthenticationService {
         &self,
         request: Request<SignInReq>
     ) -> Result<Response<SignInResp>, Status> {
+        tracing::info!("sign_in called from {:?}", request.remote_addr());
         let user: SignInReq = request.into_inner();
         let reply: SignInResp = SignInResp {
             user: Some(auth_service::User {
@@ -31,6 +32,7 @@ impl AuthService for AuthenticationService {
         &self,
         request: Request<SignOutReq>
     ) -> Result<Response<SignOutResp>, Status> {
+        tracing::info!("sign_out called from {:?}", request.remote_addr());
         let user: SignOutReq = request.into_inner();
         let reply: SignOutResp = SignOutResp {};
         Ok(Response::new(reply))
@@ -39,6 +41,7 @@ impl AuthService for AuthenticationService {
         &self,
         request: Request<User>
     ) -> Result<Response<User>, Status> {
+        tracing::info!("sign_up called from {:?}", request.remote_addr());
         let user: User = request.into_inner();
         let reply: User = User {
             first_name: user.first_name,
@@ -50,6 +53,7 @@ impl AuthService for AuthenticationService {
         &self,
         request: Request<User>
     ) -> Result<Response<User>, Status> {
+        tracing::info!("update called from {:?}", request.remote_addr());
         let user: User = request.into_inner();
         let reply: User = User {
             first_name: user.first_name,
